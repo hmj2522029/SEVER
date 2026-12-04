@@ -1,75 +1,116 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using Unity.VisualScripting;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class PathFollower : MonoBehaviour
 {
 	private AStar m_aStar;
 	private GridManager m_gridManager;
-	private List<PathNode> m_pathNodes;		//Œo˜H
-	private Vector2 m_direction;			//Œ»İ‚Ì•ûŒü
-	private Vector3 m_previousTarget;		//‘O‰ñ‚Ì–Ú“I’n
-	private int m_currentIndex;				//Œ»İ‚ÌƒCƒ“ƒfƒbƒNƒX(Œo˜H‚ÌƒCƒ“ƒfƒbƒNƒX)
-	private bool m_isStartExploring;		//’Tõ‚ªŠJn‚µ‚½‚©‚Ç‚¤‚©
+	private List<PathNode> m_pathNodes;		//çµŒè·¯
+	private Vector2 m_direction;			//ç¾åœ¨ã®æ–¹å‘
+    private Vector3 m_currentTarget;        //ç¾åœ¨ã®ç›®çš„åœ°
+    private Vector3Int m_previousTarget;    //å‰å›ã®ç›®çš„åœ°(ã‚»ãƒ«åº§æ¨™)
+    private int m_currentIndex;				//ç¾åœ¨ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹(çµŒè·¯ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹)
+	private bool m_isExploring;		        //æ¢ç´¢ä¸­ã‹ã©ã†ã‹
+    private bool m_isSearchCompleted;       //æ¢ç´¢å®Œäº†ã‹ã©ã†ã‹
+    private bool m_hasPreviousTarget;       //å‰å›ã®ç›®çš„åœ°ãŒå­˜åœ¨ã™ã‚‹ã‹
 
-	public bool IsStartExploring => m_isStartExploring;
+
+    public bool IsSearchCompleted => m_isSearchCompleted;
 	public Vector2 Dir => m_direction;
 
-	private void Exploring(Vector3 currentPos, Vector3 targetPos)
+    public void Exploring(Vector3 currentPos, Vector3 targetPos)
 	{
-		//’Tõ€”õ
-		PreparationExploration(currentPos, targetPos);  //ˆê”ÔÅ‰‚ÌŒ»İˆÊ’u‚ğƒXƒ^[ƒgˆÊ’u‚Æ‚·‚é
+        //æ¢ç´¢æº–å‚™
+        PreparationExploration(currentPos, targetPos);
 
-		//Œ»İ‚Ì–Ú“I’n‚ğæ“¾
-		Vector3 currentTarget = m_gridManager.CellToWorld(m_pathNodes[m_currentIndex].Position);
+        //æ¢ç´¢ä¸­ã˜ã‚ƒãªã„ãªã‚‰è¿”ã™
+        if (!m_isExploring) return;
 
-		//‘O‰ñ‚ÆŒ»İ‚Ìƒ^[ƒQƒbƒg‚ª“¯‚¶ê‡
-		if(currentTarget == m_previousTarget) return;
+        //ç›®çš„åœ°ã«åˆ°é”ã—ãŸã‹ã©ã†ã‹ã‚’åˆ¤å®š
+        if (Vector3.Distance(currentPos, m_currentTarget) < 0.1f)
+        {
+            //æ¬¡ã®ç›®çš„åœ°ã«é€²ã‚€
+            m_currentIndex++;
 
-	}
+            //çµŒè·¯ã®æœ€å¾Œã¾ã§åˆ°é”ã—ãŸå ´åˆã¯æ¢ç´¢çµ‚äº†
+            if (m_currentIndex >= m_pathNodes.Count)
+            {
+                m_isSearchCompleted = true;
+                m_isExploring = false;
+                return;
+            }
 
-	private void PreparationExploration(Vector3 startPos, Vector3 targetPos)
+            //æ¬¡ã®ç›®çš„åœ°ã‚’å–å¾—
+            m_currentTarget = m_gridManager.CellToWorld(m_pathNodes[m_currentIndex].Position);
+
+            //ç¾åœ¨ã®æ–¹å‘ã‚’è¨ˆç®—
+            m_direction = (m_currentTarget - currentPos).normalized;
+        }
+    }
+
+    public void PreparationExploration(Vector3 startPos, Vector3 targetPos, bool forceRepath = false)
 	{
-		if(m_isStartExploring) return;
+        //ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã‚’ã‚»ãƒ«åº§æ¨™ã«å¤‰æ›
+        Vector3Int goalPosition = m_gridManager.WorldToCell(targetPos);
 
-		m_isStartExploring = true;
-		m_currentIndex = 0;
+        //å‰å›ã¨ç›®çš„åœ°ãŒåŒã˜ãªã‚‰æ›´æ–°ã—ãªã„
+        if(m_previousTarget == goalPosition && m_hasPreviousTarget && forceRepath == false) return;
 
-		//ƒIƒuƒWƒFƒNƒg‚Ìƒ[ƒ‹ƒhÀ•W‚ğƒZƒ‹À•W‚É•ÏŠ·
-		Vector3Int startPosition = m_gridManager.WorldToCell(startPos);
-		Vector3Int goalPosition = m_gridManager.WorldToCell(targetPos);
+        m_isExploring = true;
+        m_isSearchCompleted = false;
+        m_hasPreviousTarget = true;
+        m_previousTarget = goalPosition;
 
-		//ƒZƒ‹À•W‚©‚çPathNode‚ğæ“¾
+        //åˆæœŸåŒ–
+        m_direction = Vector2.zero;
+        m_currentIndex = 0;
+
+        //ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã‚’ã‚»ãƒ«åº§æ¨™ã«å¤‰æ›
+        Vector3Int startPosition = m_gridManager.WorldToCell(startPos);
+
+		//ã‚»ãƒ«åº§æ¨™ã‹ã‚‰PathNodeã‚’å–å¾—
 		PathNode startNode = m_gridManager.GetNode(startPosition);
 		PathNode goalNode = m_gridManager.GetNode(goalPosition);
 
-		//Œo˜H’Tõ
+		//çµŒè·¯æ¢ç´¢
 		m_pathNodes = m_aStar.FindPath(startNode, goalNode);
 
-		DebugLog();
+        //çµŒè·¯ãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸ
+        if (m_pathNodes.Count == 0)
+        {
+            m_isSearchCompleted = true;
+            m_isExploring = false;
+            return;
+        }
+
+        //æœ€åˆã®ç›®çš„åœ°ã‚’å–å¾—
+        m_currentTarget = m_gridManager.CellToWorld(m_pathNodes[m_currentIndex].Position);
+
+        //æœ€åˆã®æ–¹å‘ã‚’è¨ˆç®—
+        m_direction = (m_currentTarget - startPos).normalized;
+
+        DebugPath();
 	}
 
-	public void Setting(AStar aStar, GridManager gridManager)
+    public void Setting(AStar aStar, GridManager gridManager)
 	{
 		m_aStar = aStar;
 		m_gridManager = gridManager;
 	}
 
-	private void DebugLog()
-	{
+
+    private void DebugPath()
+    {
 		for (int i = 0; i < m_pathNodes.Count - 1; i++)
 		{
-			//ƒZƒ‹À•W‚ğƒ[ƒ‹ƒhÀ•W‚É•ÏŠ·
+			//ã‚»ãƒ«åº§æ¨™ã‚’ãƒ¯ãƒ¼ãƒ«ãƒ‰åº§æ¨™ã«å¤‰æ›
 			Vector3 start = m_gridManager.CellToWorld(m_pathNodes[i].Position);
 			Vector3 end = m_gridManager.CellToWorld(m_pathNodes[i + 1].Position);
 
 			Debug.DrawLine(start, end, Color.green, 20f);
 		}
 
-		Debug.Log($"’TõŒ‹‰ÊF{m_pathNodes.Count}ŒÂ‚Ìƒm[ƒh");
+		Debug.Log($"æ¢ç´¢çµæœï¼š{m_pathNodes.Count}å€‹ã®ãƒãƒ¼ãƒ‰");
 
 	}
 }

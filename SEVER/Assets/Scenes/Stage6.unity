@@ -74985,6 +74985,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_vision: {fileID: 797209368}
+  m_aStar: {fileID: 696588709}
+  m_gridManager: {fileID: 696588708}
 --- !u!1001 &275681856
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77070,6 +77072,8 @@ GameObject:
   m_Component:
   - component: {fileID: 696588707}
   - component: {fileID: 696588706}
+  - component: {fileID: 696588709}
+  - component: {fileID: 696588708}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -77107,6 +77111,32 @@ Transform:
   - {fileID: 268171437}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &696588708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696588705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e11ba3029b2ea7478c0b56649ba7f92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_floorTilemap: {fileID: 62860803}
+  m_wallTilemap: {fileID: 1253707975}
+--- !u!114 &696588709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696588705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eef50bbf557d2149a45868c9559392d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &719590219
 PrefabInstance:
   m_ObjectHideFlags: 0

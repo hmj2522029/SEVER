@@ -23,13 +23,13 @@ public class Enemy : MonoBehaviour
 	private EnemyState m_state = EnemyState.Patrol; //状態
 
     //各コンポーネント
-    private Vision m_vision;			//視野
-	private Patrol m_patrol;            //巡回
-	private Chase m_chase;				//追尾(プレイヤーを追いかける)
-	private Return m_return;			//元の位置に戻る
-    private ThreadConnection m_thread;	//糸(接続しているコアとの糸)
-    private Movement m_movement;        //移動
-    private AlertIcon m_alertIcon;      //警告アイコン
+    private Vision m_vision;			    //視野
+	private Patrol m_patrol;                //巡回
+	private Chase m_chase;				    //追尾(プレイヤーを追いかける)
+	private Return m_return;			    //元の位置に戻る
+    private ThreadConnection m_thread;	    //糸(接続しているコアとの糸)
+    private Movement m_movement;            //移動
+    private AlertIcon m_alertIcon;          //警告アイコン
 
     public bool IsChasing => m_state == EnemyState.Chase; //追尾状態かどうか(見つかった状態)
     public bool IsStopped => m_state == EnemyState.Stopped; //完全停止状態かどうか

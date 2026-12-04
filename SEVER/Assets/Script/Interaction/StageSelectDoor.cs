@@ -1,20 +1,18 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using TMPro.EditorUtilities;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class StageSelectDoor : DoorBase
 {
-	[SerializeField] int m_stageID;             //ステージのID
-    [SerializeField] string m_sceneName;        //ステージのシーン名
-    [SerializeField] Transform m_returnPoint;   //ステージから出た時の場所
-    [SerializeField] Vector2 m_returnDirection; //ステージから出た時の方向
-    [SerializeField] int m_requiredStageID;     //入るために必要なクリアステージのID
-    [SerializeField] AudioClip m_doorOpenSE;    //ドアを開ける音
+	[SerializeField] int m_stageID;                 //ステージのID
+    [SerializeField] string m_sceneName;            //ステージのシーン名
+    [SerializeField] string m_stageName;            //ステージの名前
+    [SerializeField] Transform m_returnPoint;       //ステージから出た時の場所
+    [SerializeField] Vector2 m_returnDirection;     //ステージから出た時の方向
+    [SerializeField] int m_requiredStageID;         //入るために必要なクリアステージのID
+    [SerializeField] AudioClip m_doorOpenSE;        //ドアを開ける音
 
     public int StageID => m_stageID;
     public string SceneName => m_sceneName;
+    public string StageName => m_stageName;
     public Transform ReturnPoint => m_returnPoint;
     public Vector2 ReturnDirection => m_returnDirection;
     public int RequiredStageID => m_requiredStageID;

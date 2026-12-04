@@ -4988,18 +4988,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4717782241880321612, guid: df99c6ff704567c47a62be82da7f3357, type: 3}
-      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7883415452343468039, guid: df99c6ff704567c47a62be82da7f3357, type: 3}
-      propertyPath: m_hiddenMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: f238ec72132f11e42bcd6940e554feab, type: 2}
-    - target: {fileID: 7883415452343468039, guid: df99c6ff704567c47a62be82da7f3357, type: 3}
-      propertyPath: m_visibleMaterial
-      value: 
-      objectReference: {fileID: 2100000, guid: 10584def7694f7246b3cff994c6afb4c, type: 2}
     - target: {fileID: 1651890074404298186, guid: 7bb9a5cf25db8d441be6c2d0291b29d8, type: 3}
       propertyPath: m_Name
       value: PlayerEvent
@@ -5011,6 +4999,10 @@ PrefabInstance:
     - target: {fileID: 4254035291238722749, guid: 7bb9a5cf25db8d441be6c2d0291b29d8, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6473178113624014678, guid: 7bb9a5cf25db8d441be6c2d0291b29d8, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6762049131405868761, guid: 7bb9a5cf25db8d441be6c2d0291b29d8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5052,6 +5044,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4717782241880321612, guid: df99c6ff704567c47a62be82da7f3357, type: 3}
+      propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7883415452343468039, guid: df99c6ff704567c47a62be82da7f3357, type: 3}
+      propertyPath: m_hiddenMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: f238ec72132f11e42bcd6940e554feab, type: 2}
+    - target: {fileID: 7883415452343468039, guid: df99c6ff704567c47a62be82da7f3357, type: 3}
+      propertyPath: m_visibleMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 10584def7694f7246b3cff994c6afb4c, type: 2}
     m_RemovedComponents:
     - {fileID: 5811859686590569843, guid: df99c6ff704567c47a62be82da7f3357, type: 3}
     - {fileID: 7409865503186979243, guid: df99c6ff704567c47a62be82da7f3357, type: 3}

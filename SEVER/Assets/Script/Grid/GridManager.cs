@@ -13,11 +13,6 @@ public class GridManager : MonoBehaviour
     private Dictionary<Vector3Int, PathNode> m_nodes //セル座標とPathNodeの対応関係を保持する辞書
         = new Dictionary<Vector3Int, PathNode>();  
 
-    void Start()
-    {
-        //TestAdjacentNode(GameObject.transform.position);
-    }
-
     private void Awake()
     {
         m_grid = GetComponent<Grid>();
@@ -138,7 +133,7 @@ public class GridManager : MonoBehaviour
 
     //こっから先テスト用
     //↓↓↓↓↓↓↓
-    [SerializeField] GameObject GameObject;
+    //[SerializeField] GameObject GameObject;
 
     public void TestWalkable(Vector3 worldPosition)
     {

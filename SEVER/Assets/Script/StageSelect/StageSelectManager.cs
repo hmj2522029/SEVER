@@ -15,7 +15,8 @@ public class StageSelectManager : MonoBehaviour
 
     [Header("プレイヤー")]   
     [SerializeField] Player m_player;
-    [SerializeField] Movement m_movementPlayer; //プレイヤーの移動スクリプト
+    [SerializeField] Movement m_movementPlayer; //プレイヤーの移動スクリプト]
+    [SerializeField] StageSelectDoorMessageWindow m_stageMessageWindow; //ステージ選択ドアのメッセージウィンドウ
 
     [Header("UI")]
     [SerializeField] GameUI m_gameUI;  //UI
@@ -74,12 +75,13 @@ public class StageSelectManager : MonoBehaviour
             !GameManager.Instance.IsStageCleared(stageDoor.RequiredStageID)
             )
         {
-            if (m_isMessageWindowDisplayed) return; //メッセージウィンドウが表示されている場合は何もしない
-
             stageDoor.LockDoor(); //ドアをロックする
 
-            m_isMessageWindowDisplayed = true;      //メッセージウィンドウが表示されている状態にする
-            StartCoroutine(MessageWindowDisplay()); //メッセージを表示
+            if (m_isMessageWindowDisplayed) return; //メッセージウィンドウが表示されている場合は何もしない
+            
+            m_isMessageWindowDisplayed = true;          //メッセージウィンドウが表示されている状態にする
+            m_stageMessageWindow.HideMessageWindow();   //ステージ選択ドアのメッセージウィンドウを非表示にする
+            StartCoroutine(MessageWindowDisplay());     //メッセージを表示
             return;
         }
 
@@ -94,6 +96,8 @@ public class StageSelectManager : MonoBehaviour
         GameManager.Instance.SetStage(stageDoor.StageID);
 
         m_movementPlayer.SetMoveEnabled(false);   //プレイヤーの移動を無効にする
+
+        m_stageMessageWindow.HideMessageWindow();       //ステージ選択ドアのメッセージウィンドウを非表示にする
 
         m_fade.FadeIn(m_background, 2.0f);
 

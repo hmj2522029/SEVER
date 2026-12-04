@@ -17,7 +17,8 @@ public class GameUI : MonoBehaviour
     {
         PlayerAction,       //プレイヤーアクションテキスト
         PressAnyButton,     //PressAnyButtonのテキスト
-        MessageWindow      //看板の内容テキスト
+        MessageWindow,      //看板の内容テキスト
+        StageMessageWindow  //ステージの内容テキスト
     }
 
     //ゲーム開始時のテキストの状態
@@ -90,7 +91,6 @@ public class GameUI : MonoBehaviour
             uiText.gameObject.SetActive(true);
         }
     }
-
 
     public void Hide(TextType type)
     {

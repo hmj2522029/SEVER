@@ -467,6 +467,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 289441813}
+  - component: {fileID: 289441814}
   m_Layer: 0
   m_Name: Enemies
   m_TagString: Untagged
@@ -494,6 +495,21 @@ Transform:
   - {fileID: 4464042545685435529}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &289441814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289441812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c75f917e269788f43b41b9d75d50575c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_vision: {fileID: 1760768574}
+  m_aStar: {fileID: 636081776}
+  m_gridManager: {fileID: 636081775}
 --- !u!4 &306597101 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1161305780257220116, guid: 835dd05b1304b1247bdd1e0646ee0a74, type: 3}
@@ -20731,6 +20747,7 @@ GameObject:
   - component: {fileID: 636081774}
   - component: {fileID: 636081773}
   - component: {fileID: 636081775}
+  - component: {fileID: 636081776}
   m_Layer: 0
   m_Name: Grid
   m_TagString: Untagged
@@ -20783,6 +20800,18 @@ MonoBehaviour:
   m_floorTilemap: {fileID: 359587624}
   m_wallTilemap: {fileID: 413528384}
   GameObject: {fileID: 805141901}
+--- !u!114 &636081776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 636081772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eef50bbf557d2149a45868c9559392d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &659754852
 PrefabInstance:
   m_ObjectHideFlags: 0
