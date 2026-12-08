@@ -18,6 +18,7 @@ public class Door : DoorBase
     private bool m_isOpen = false;
 
 	public override string Message => m_isOpen ? "「F」 閉じる" : "「F」 開ける";      //表示するメッセージ
+    public bool IsOpen => m_isOpen; //ドアが開いているかどうか
 
     public override void Interaction()
 	{

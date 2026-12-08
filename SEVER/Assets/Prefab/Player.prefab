@@ -288,6 +288,7 @@ GameObject:
   - component: {fileID: 3204585878587885148}
   - component: {fileID: 5776261626165578451}
   - component: {fileID: 4507415346272988107}
+  - component: {fileID: 8933053420314973154}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -680,6 +681,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10c672f7dbe3674784bd1a422b90c20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8933053420314973154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7371244566894338680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5b89a722118bef45ae2967320132fd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_movement: {fileID: 4507415346272988107}
+  m_dashMultiplier: 2.5
+  m_dashDuration: 0.05
+  m_decelerationTime: 0.1
+  m_dashSoundSE: {fileID: 0}
+  m_dashSoundRange: 7
 --- !u!1 &8998381662744064978
 GameObject:
   m_ObjectHideFlags: 0

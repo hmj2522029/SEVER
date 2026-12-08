@@ -20,7 +20,7 @@ public class Return : MonoBehaviour
     private Vector2 m_target;
     private Vector2 m_dir;
     private bool m_isUpdate = false;
-    private bool m_isReturnEnd = false;
+    private bool m_isReturnEnd = false; //戻り終わったかどうかのフラグ
     private float m_waitTime;           //移動前の待機時間
     private int m_pathIndex;            //現在の目標のインデックス
 

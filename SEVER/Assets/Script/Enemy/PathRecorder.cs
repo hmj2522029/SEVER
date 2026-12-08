@@ -32,7 +32,7 @@ public class PathRecorder : MonoBehaviour
         else
         {
             //前回の位置と現在の位置が一定距離以上離れている場合のみ記録する
-            if(Vector2.Distance(m_path[m_path.Count - 1], transform.position) > 1.0f)
+            if(Vector2.Distance(m_path[m_path.Count - 1], transform.position) > 0.3f)
             {
                 m_path.Add(transform.position);
             }

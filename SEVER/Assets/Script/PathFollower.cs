@@ -12,16 +12,17 @@ public class PathFollower : MonoBehaviour
     private int m_currentIndex;				//現在のインデックス(経路のインデックス)
 	private bool m_isExploring;		        //探索中かどうか
     private bool m_isSearchCompleted;       //探索完了かどうか
+    private bool m_isCanceled;              //探索を中断するかどうか
     private bool m_hasPreviousTarget;       //前回の目的地が存在するか
 
 
     public bool IsSearchCompleted => m_isSearchCompleted;
 	public Vector2 Dir => m_direction;
 
-    public void Exploring(Vector3 currentPos, Vector3 targetPos)
+    public void Exploring(Vector3 currentPos, Vector3 goalPos)
 	{
         //探索準備
-        PreparationExploration(currentPos, targetPos);
+        PreparationExploration(currentPos, goalPos);
 
         //探索中じゃないなら返す
         if (!m_isExploring) return;
@@ -47,17 +48,27 @@ public class PathFollower : MonoBehaviour
             m_direction = (m_currentTarget - currentPos).normalized;
         }
     }
+    
+    public void CancelExploration()
+    {
+        m_isCanceled = true;            
+        m_isExploring = false;          
+        m_isSearchCompleted = false;
+        m_direction = Vector2.zero;
+        m_currentIndex = 0;
+    }
 
-    public void PreparationExploration(Vector3 startPos, Vector3 targetPos, bool forceRepath = false)
+    public void PreparationExploration(Vector3 startPos, Vector3 goalPos, bool forceRepath = false)
 	{
         //オブジェクトのワールド座標をセル座標に変換
-        Vector3Int goalPosition = m_gridManager.WorldToCell(targetPos);
+        Vector3Int goalPosition = m_gridManager.WorldToCell(goalPos);
 
         //前回と目的地が同じなら更新しない
-        if(m_previousTarget == goalPosition && m_hasPreviousTarget && forceRepath == false) return;
+        if(m_previousTarget == goalPosition && m_hasPreviousTarget && forceRepath == false && !m_isCanceled) return;
 
         m_isExploring = true;
         m_isSearchCompleted = false;
+        m_isCanceled = false;
         m_hasPreviousTarget = true;
         m_previousTarget = goalPosition;
 
@@ -98,7 +109,6 @@ public class PathFollower : MonoBehaviour
 		m_gridManager = gridManager;
 	}
 
-
     private void DebugPath()
     {
 		for (int i = 0; i < m_pathNodes.Count - 1; i++)
@@ -111,6 +121,5 @@ public class PathFollower : MonoBehaviour
 		}
 
 		Debug.Log($"探索結果：{m_pathNodes.Count}個のノード");
-
 	}
 }

@@ -89,7 +89,7 @@ public class Player : MonoBehaviour
         //ダッシュのインタラクション
         if (m_playerInput.DashInputDown)
         {
-            //作成中
+            m_dash.StartDash(m_playerInput.Input, m_speed);
         }
     }
 
