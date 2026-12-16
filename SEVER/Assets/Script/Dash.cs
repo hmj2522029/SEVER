@@ -9,20 +9,44 @@ public class Dash : MonoBehaviour
     [SerializeField] float m_dashMultiplier;    //ダッシュ倍率
     [SerializeField] float m_dashDuration;      //ダッシュにかける時間
     [SerializeField] float m_decelerationTime;  //減速にかける時間
+    [SerializeField] float m_dashCooldown;      //ダッシュのクールタイム
 
     [Header("音の設定")]
     [SerializeField] AudioClip m_dashSoundSE;  //ダッシュ音
     [SerializeField] float m_dashSoundRange;   //ダッシュ音の範囲
 
-    private float m_firstSpeed;     //ダッシュ前の速度  
-    private bool m_isDashing;       //ダッシュ中か
+    private float m_firstSpeed;     //ダッシュ前の速度
+    private float m_cooldownTimer;  //クールタイムのタイマー
+    private bool m_isDashed;        //ダッシュしたかどうか
+    private bool m_hyasDashed;      //ダッシュしたかどうか（1回だけの処理用）
+
+    public bool HasDashed => m_hyasDashed; 
+
+    private void Update()
+    {
+        //クールタイム中の処理
+        if (m_isDashed)
+        {
+            m_cooldownTimer -= Time.deltaTime;
+
+            if (m_cooldownTimer <= 0f)
+            {
+                m_isDashed = false;
+                m_cooldownTimer = m_dashCooldown; //クールタイムをリセット
+            }
+        }
+    }
 
     public void StartDash(Vector2 direction, float speed)
     {
         //すでにダッシュ中なら何もしない
-        if (m_isDashing) return;
+        if (m_isDashed) return;
 
-        m_isDashing = true;
+        if (direction == Vector2.zero) return; //方向がゼロなら何もしない
+
+        m_isDashed = true;
+        m_hyasDashed = true;
+        m_cooldownTimer = m_dashCooldown;   //クールタイムをリセット
 
         m_firstSpeed = speed;
         m_movement.SetSpeed(speed * m_dashMultiplier);
@@ -58,7 +82,6 @@ public class Dash : MonoBehaviour
         }
 
         m_movement.SetSpeed(targetSpeed);
-        m_isDashing = false;
         m_movement.SetDirectionFixed(false); //ダッシュ終了後は方向固定を解除
     }
 }

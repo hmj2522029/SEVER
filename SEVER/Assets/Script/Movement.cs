@@ -22,6 +22,8 @@ public class Movement : MonoBehaviour
     private bool m_isDistanceMove;      //指定距離での移動かどうか
     private bool m_isCanMoving;         //移動可能かどうか
 
+    public bool IsMoving => m_move != Vector2.zero;
+
     public bool IsCanMoving => m_isCanMoving;
     public float MoveSpeed => m_moveSpeed;
 

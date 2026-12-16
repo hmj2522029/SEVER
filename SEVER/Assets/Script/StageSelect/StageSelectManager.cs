@@ -5,6 +5,10 @@ using UnityEngine.SceneManagement;
 
 public class StageSelectManager : MonoBehaviour
 {
+    [Header("チュートリアル")]
+    [SerializeField] TutorialDirector m_tutorialDirector;
+    [SerializeField] Tutorial m_tutorial; //チュートリアル
+
     [Header("フェード等")]
     [SerializeField] CanvasGroupFade m_fade;        //フェード
     [SerializeField] CanvasGroup m_background;      //画面のフェード用の画像
@@ -44,6 +48,12 @@ public class StageSelectManager : MonoBehaviour
         if (GameManager.Instance.IsAllStagesCleared(m_stageDoors.Length))
         {
             SceneManager.LoadScene("ClearScene");
+        }
+
+        //チュートリアルを閲覧済みか確認
+        if (!GameManager.Instance.IsTutorialCompleted(m_tutorial.Type))
+        {
+            m_tutorialDirector.StartTutorial(m_tutorial); //チュートリアル開始
         }
     }
 

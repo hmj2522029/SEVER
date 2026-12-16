@@ -8,6 +8,9 @@ public class GameManager : MonoBehaviour
 
     public int CurrentStageID { get; private set; } = 0;        //今入っているステージID
 
+    //閲覧済みのチュートリアル
+    private HashSet<TutorialType> m_completedTutorials = new HashSet<TutorialType>();
+
     private HashSet<int> m_clearStages = new HashSet<int>();    //クリアしているステージ番号
 
     private void Awake()
@@ -20,6 +23,18 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+    
+    public bool IsTutorialCompleted(TutorialType type)
+    {
+        //チュートリアルを閲覧済みか確認
+        return m_completedTutorials.Contains(type);
+    }
+    
+    public void SetTutorialCompleted(TutorialType type)
+    {
+        //チュートリアルを閲覧済みにする
+        m_completedTutorials.Add(type);
     }
 
     public void SetStage(int stageID)
