@@ -88,6 +88,16 @@ public class GameUI : MonoBehaviour
             uiText.gameObject.SetActive(true);
         }
     }
+    public void AllShowUI()
+    {
+        foreach (var uiText in m_textList)
+        {
+            //UI自体を非表示している奴は文字列が空ではないため表示させない
+            if (uiText.typeHide == InitialState.HideUI) return;
+
+            uiText.text.gameObject.SetActive(true);
+        }
+    }
 
     public void Hide(TextType type)
     {
@@ -103,6 +113,13 @@ public class GameUI : MonoBehaviour
         foreach (var uiText in m_texts[type])
         {
             uiText.gameObject.SetActive(false);
+        }
+    }
+    public void AllHideUI()
+    {
+        foreach (var uiText in m_textList)
+        {
+            uiText.text.gameObject.SetActive(false);
         }
     }
 }

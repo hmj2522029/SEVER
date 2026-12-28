@@ -46,6 +46,13 @@ public class StageManager : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+         if(m_tutorial == null) return;
+         
+
+    }
+
     private void OnEnable()
     {
         m_stageExitDoor.OnInteraction += OnDoorInteraction;

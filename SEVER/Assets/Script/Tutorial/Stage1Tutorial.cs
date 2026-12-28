@@ -45,6 +45,8 @@ public class Stage1Tutorial : Tutorial
 
     private IEnumerator StartTutorial()
     {
+        m_tutorialUI.AllUiHide();
+
         //敵とコアとの不思議な力の説明を表示する
         yield return StartCoroutine(MysteriousPower());
 
@@ -63,6 +65,7 @@ public class Stage1Tutorial : Tutorial
         //チュートリアルが完了したことをGameManagerに通知する
         GameManager.Instance.SetTutorialCompleted(Type);
         IsFinished = true;
+        m_tutorialUI.AllUIDisplay();
     }
 
     private IEnumerator MysteriousPower()

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4559188629842112915}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: ReturnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 3703201676562434509}
   - component: {fileID: 1944556074327090104}
   - component: {fileID: 8664392370590685407}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: StageSelectDoor
   m_TagString: Door
   m_Icon: {fileID: 0}
@@ -115,6 +115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_stageID: 1
   m_sceneName: Stage1
+  m_stageName: 
   m_returnPoint: {fileID: 4559188629842112915}
   m_returnDirection: {x: -1, y: 0}
   m_requiredStageID: 0
@@ -130,7 +131,7 @@ GameObject:
   - component: {fileID: 6591770236924115147}
   - component: {fileID: 6219111269588288773}
   - component: {fileID: 6081038328398468739}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: ClosedDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

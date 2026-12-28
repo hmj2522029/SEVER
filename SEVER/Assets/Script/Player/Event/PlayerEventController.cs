@@ -41,7 +41,7 @@ public class PlayerEventController : MonoBehaviour
         m_playerAnimation.Animation(m_vision.Dir, m_input);
 
         //視野
-        m_vision.SetDirection(m_playerAnimation.GetFacingDirection());
+        m_vision.SetDirection(m_playerAnimation.FacingDirection);
     }
 
     public void Move(Vector2 direction, float distance, float speed)

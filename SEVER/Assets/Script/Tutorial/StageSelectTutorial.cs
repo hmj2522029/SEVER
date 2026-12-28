@@ -45,6 +45,8 @@ public class StageSelectTutorial : Tutorial
 
     private IEnumerator StartTutorial()
     {
+        m_tutorialUI.AllUiHide();
+
          //プレイヤーの移動のチュートリアルを開始する
         yield return StartCoroutine(Move());
 
@@ -57,6 +59,7 @@ public class StageSelectTutorial : Tutorial
         //チュートリアルが完了したことをGameManagerに通知する
         GameManager.Instance.SetTutorialCompleted(Type);
         IsFinished = true;
+        m_tutorialUI.AllUIDisplay();
     }
         
 

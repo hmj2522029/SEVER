@@ -23,17 +23,39 @@ public class AlertIcon : MonoBehaviour
     private Coroutine m_coroutine;
     private SpriteRenderer m_alertIcon;
 
+    private bool m_isAlertDisplay;      //!を表示しているか
+    private bool m_isLostDisplay;       //？を表示しているか
+    private bool m_preventUpdates;
+    private float m_alertElapsedTime;   //時間経過(!)
+    private float m_lostElapsedTime;    //経過時間(?)
+
     private void Awake()
     {
         m_alertIcon = GetComponent<SpriteRenderer>();
         m_alertIcon.enabled = false;
     }
 
+    private void Update()
+    {
+        if (m_isAlertDisplay)
+        {
+            PreventUpdates(ref m_isAlertDisplay, ref m_alertElapsedTime, 0.2f);
+        }
+        if (m_isLostDisplay)
+        {
+            PreventUpdates(ref m_isLostDisplay, ref m_lostElapsedTime, 0.2f);
+        }
+        
+    }
+
     //「！」を表示
     public void ShowAlert()
     {
+        if (m_isAlertDisplay) return;
+
         m_alertIcon.sprite = m_alertSprite;
         m_alertIcon.enabled = true;
+        m_isAlertDisplay = true;
 
         //!音を鳴らす
         AudioManager.Instance.PlaySE(m_alertSE, 0.8f);
@@ -44,8 +66,11 @@ public class AlertIcon : MonoBehaviour
     //「？」を表示
     public void ShowLost()
     {
+        if (m_isLostDisplay) return;
+
         m_alertIcon.sprite = m_lostSprite;
         m_alertIcon.enabled = true;
+        m_isLostDisplay = true; 
 
         //?音を鳴らす
         AudioManager.Instance.PlaySE(m_lostSE, 0.7f);
@@ -57,6 +82,24 @@ public class AlertIcon : MonoBehaviour
     public void Hide()
     {
         m_alertIcon.enabled = false;
+    }
+
+    private void PreventUpdates(ref bool display, ref float elapsedTime, float time)
+    {
+        if (!display)
+        {
+            elapsedTime = 0;
+        }
+
+        if(elapsedTime > time)
+        {
+            elapsedTime = 0;
+            display = false;
+        }
+        else
+        {
+            elapsedTime += Time.deltaTime;
+        }
     }
 
     private void StartAnimation()

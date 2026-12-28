@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4668755714744180076}
   - component: {fileID: 6625674513262303217}
   - component: {fileID: 433325349625416461}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: StageExitDoor
   m_TagString: Door
   m_Icon: {fileID: 0}
@@ -93,7 +93,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5773898821779330449}
   - component: {fileID: 2140823139670218774}
-  m_Layer: 11
+  m_Layer: 0
   m_Name: OpenDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178,7 +178,7 @@ GameObject:
   - component: {fileID: 52426676451713777}
   - component: {fileID: 3747527619622964193}
   - component: {fileID: 2013433503397032383}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: ClosedDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

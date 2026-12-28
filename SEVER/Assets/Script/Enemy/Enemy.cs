@@ -35,6 +35,9 @@ public class Enemy : MonoBehaviour
 
     private Transform m_target; //追尾対象のTransform
 
+    private Vector3 m_previousPosition;
+    private float m_stoppedTime;
+
     public bool IsChasing => m_state == EnemyState.Chase; //追尾状態かどうか(見つかった状態)
     public bool IsStopped => m_state == EnemyState.Stopped; //完全停止状態かどうか
 
@@ -141,8 +144,8 @@ public class Enemy : MonoBehaviour
                     ChangeState(EnemyState.Chase);   //追尾状態に切り替える
                     m_alertIcon.ShowAlert();         //警告アイコンを表示する
                 }
-                //音の調査が終わった場合、元の位置に戻る状態に切り替える
-                else if (m_soundInvestigation.IsSearchCompleted)
+                //音の調査が終わったもしくは詰まって3秒間動けなくなった場合、元の位置に戻る状態に切り替える
+                else if (IsPositionUnchanged(3f) || m_soundInvestigation.IsSearchCompleted)
                 {
                     ChangeState(EnemyState.Return); //元の位置に戻る状態に切り替える
                     m_alertIcon.ShowLost();         //はてなアイコンを表示する
@@ -228,6 +231,22 @@ public class Enemy : MonoBehaviour
                 //自前に設定する必要がある場合はここに記述(今はない)
                 break;
         }
+    }
+
+    private bool IsPositionUnchanged(float time)
+    {
+        //位置が変わっていない場合
+        if (transform.position == m_previousPosition)
+        {
+            m_stoppedTime += Time.deltaTime;
+        }
+        else
+        {
+            m_stoppedTime = 0f;
+            m_previousPosition = transform.position;
+        }
+
+        return m_stoppedTime >= time;
     }
 
     private void OnEnable()

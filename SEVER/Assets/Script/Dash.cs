@@ -54,7 +54,7 @@ public class Dash : MonoBehaviour
         m_movement.SetDirectionFixed(true); //ダッシュ中は方向を固定する
 
         //ダッシュ音を再生
-        //AudioManager.Instance.PlaySE(m_dashSoundSE, 0.5f);
+        AudioManager.Instance.PlaySE(m_dashSoundSE, 0.8f);
 
         //ダッシュ音を発生させる
         SoundEmitter.Instance.EmitSound(SoundType.PlayerDash, transform.position, gameObject, m_dashSoundRange);

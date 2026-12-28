@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6063276460580492338}
   - component: {fileID: 1642794880563231523}
   - component: {fileID: 1349435841286880286}
-  m_Layer: 8
+  m_Layer: 7
   m_Name: ThreadConnection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -308,7 +308,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1901676898185055796}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: PatrolPoints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -346,7 +346,7 @@ GameObject:
   - component: {fileID: 487848743881625702}
   - component: {fileID: 7393511411876268660}
   - component: {fileID: 5528953865512619950}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: Vision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -435,10 +435,10 @@ MonoBehaviour:
   m_division: 20
   m_targetLayer:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 64
   m_obstacleLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 768
   m_visibleMaterial: {fileID: 2100000, guid: 10584def7694f7246b3cff994c6afb4c, type: 2}
   m_hiddenMaterial: {fileID: 2100000, guid: f238ec72132f11e42bcd6940e554feab, type: 2}
 --- !u!1 &5161504339597354697
@@ -452,7 +452,7 @@ GameObject:
   - component: {fileID: 2091985485105836844}
   - component: {fileID: 5668699348031247159}
   - component: {fileID: 4430780336786052973}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: DoorDetectionCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -508,7 +508,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 1
+  m_Radius: 0.4
 --- !u!114 &4430780336786052973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -530,7 +530,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4624190510257358939}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: Point1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -563,7 +563,7 @@ GameObject:
   - component: {fileID: 8055732377323961932}
   - component: {fileID: 2193195615577763531}
   - component: {fileID: 7467660234234401868}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Core
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -681,7 +681,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1254124955258107816}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: point4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -714,7 +714,7 @@ GameObject:
   - component: {fileID: 5951682131105769767}
   - component: {fileID: 4504850966168064606}
   - component: {fileID: 1329063147939714268}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: AlertIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -780,7 +780,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -804,8 +804,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f6f7ac2042a20e418751ab6d62c2572, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_alertSprite: {fileID: -8149380692759191756, guid: c9eb9c8e6266c284cb5f79add2324dd0, type: 3}
-  m_lostSprite: {fileID: 3818369145229931937, guid: c9eb9c8e6266c284cb5f79add2324dd0, type: 3}
+  m_alertSprite: {fileID: -8149380692759191756, guid: c9eb9c8e6266c284cb5f79add2324dd0,
+    type: 3}
+  m_lostSprite: {fileID: 3818369145229931937, guid: c9eb9c8e6266c284cb5f79add2324dd0,
+    type: 3}
   m_finalCoordinates: {x: 0, y: 1.1, z: 0}
   m_alertSE: {fileID: 8300000, guid: 8874c9694824d304b8036fb1ebbf9892, type: 3}
   m_lostSE: {fileID: 8300000, guid: 35cfcdc595832304397c53b2fc2bf76a, type: 3}
@@ -829,7 +831,7 @@ GameObject:
   - component: {fileID: 7643024786639293122}
   - component: {fileID: 680053647675628284}
   - component: {fileID: 2296057989863811068}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: EnemyObject
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -1094,7 +1096,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7914282909858758190}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: point2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1125,7 +1127,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 198696190539076953}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: point3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1157,7 +1159,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8261692330014553241}
   - component: {fileID: 3727257905082935274}
-  m_Layer: 10
+  m_Layer: 7
   m_Name: Enemy7
   m_TagString: Untagged
   m_Icon: {fileID: 0}

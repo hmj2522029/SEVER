@@ -1,5 +1,4 @@
-﻿
-//プレイヤーのアニメーション
+﻿//プレイヤーのアニメーション
 //
 //責務
 //・各アニメーションの管理
@@ -24,6 +23,8 @@ public class PlayerAnimation : MonoBehaviour
     private Vector2 m_facingDirection;      //現在のキャラクターの向き
     private bool m_awaitingUpdate = false;  //最後の入力方向を更新待ちか
     private bool m_isInput = false;         //現在入力中か
+
+    public Vector2 FacingDirection => m_facingDirection;
 
     private void Awake()
 	{
@@ -88,15 +89,13 @@ public class PlayerAnimation : MonoBehaviour
 
     public void ChangeOfDirection(Vector2 direction)
     {
-        m_previousDirection = direction;
-        m_facingDirection = direction;
+        m_previousDirection = direction.normalized;
+        m_facingDirection = direction.normalized;
 
         m_anime.SetFloat("LastMoveX", direction.x);
         m_anime.SetFloat("LastMoveY", direction.y);
-    }
 
-    public Vector2 GetFacingDirection()
-	{
-		return m_facingDirection;
-	}
+        m_anime.SetBool("IsMove", false);
+        m_isInput = false;
+    }
 }

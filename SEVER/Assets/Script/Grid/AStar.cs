@@ -8,7 +8,7 @@ public class AStar : MonoBehaviour
     private List<PathNode> m_closedList = new List<PathNode>();		//探索済みのノード
 	private List<PathNode> m_searchedNodes = new List<PathNode>();	//前回で検索したノード
 
-	private GridManager m_gridManager;  
+	private GridManager m_gridManager;
 
     private void Awake()
     {
@@ -110,12 +110,13 @@ public class AStar : MonoBehaviour
     {
 		//初期化
 		InitializationSearchedNodes();
-		m_openList.Clear();
+        m_openList.Clear();
         m_closedList.Clear();
 
-		//スタートまたはゴールが無いか通行不可能な場合
+
+		//スタートまたはゴールが無いか通行不可能(初期地点だけ)な場合
 		if (startNode == null || goalNode == null ||
-			!startNode.IsWalkable || !goalNode.IsWalkable)
+			!startNode.IsWalkable)
 		{
 			return new List<PathNode>();
 		}

@@ -17,6 +17,7 @@ public class PlayerInteraction : MonoBehaviour
     private DoorOperation m_doorOperation;                  //ドアの操作を行うスクリプト
     private SignboardOperation m_signboardOperation;        //看板の操作を行うスクリプト
     private DungeonCoreOperation m_dungeonCoreOperation;    //ダンジョンコアの操作を行うスクリプト
+    private ItemPickupOperation m_itemPickupOperation;      //アイテムを拾う
 
     private void Awake()
     {
@@ -24,6 +25,7 @@ public class PlayerInteraction : MonoBehaviour
         m_doorOperation = GetComponentInChildren<DoorOperation>();
         m_signboardOperation = GetComponentInChildren<SignboardOperation>();
         m_dungeonCoreOperation = GetComponentInChildren<DungeonCoreOperation>();
+        m_itemPickupOperation = GetComponentInChildren<ItemPickupOperation>();
     }
 
     public void DoorInteract()
@@ -44,5 +46,10 @@ public class PlayerInteraction : MonoBehaviour
     public void DungeonCoreInteract()
     {
         m_dungeonCoreOperation.DestroyDungeonCore();
+    }
+
+    public void ItemPickupInteract()
+    {
+        m_itemPickupOperation.HoldItem();
     }
 }
