@@ -978,7 +978,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c4d2e4624fd1ce41aada7be8ddd232f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_soundDetection: 00000000
+  m_soundDetection: 0000000001000000
 --- !u!61 &5817925419695195
 BoxCollider2D:
   m_ObjectHideFlags: 0

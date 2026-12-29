@@ -17,7 +17,7 @@ public class DoorOpener : MonoBehaviour
             //ドアが閉まっている場合は開ける
             if (!m_currentDoor.IsOpen)
             {
-                m_currentDoor.Open();
+                m_currentDoor.Open(false);
             }
         }
     }

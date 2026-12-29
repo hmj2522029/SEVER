@@ -131,11 +131,11 @@ public class Vision : MonoBehaviour
 
                 //障害物に当たったかどうかをわかりやすくするためにデバック用の線を引く
                 Debug.DrawLine(
-					transform.position,
-					hit.point,
-					Color.green
-				);
-			}
+                    transform.position,
+                    hit.point,
+                    Color.green
+                );
+            }
 			else　
 			{
 				//障害物が無いので最大視野距離の位置を頂点として保存
@@ -145,14 +145,14 @@ public class Vision : MonoBehaviour
 					0
 				);
 
-				Debug.DrawRay(
-					transform.position,
+                Debug.DrawRay(
+                    transform.position,
                     dir * m_viewDistance,
-					Color.red
-				);
+                    Color.red
+                );
 
-				//ターゲットが視野内に入ったかどうか
-				if(hit.collider != null && IsLayer(hit.collider.gameObject, m_targetLayer))
+                //ターゲットが視野内に入ったかどうか
+                if (hit.collider != null && IsLayer(hit.collider.gameObject, m_targetLayer))
 				{
                     //ターゲットが視野内に入ったので保存
                     m_hits.Add(hit);
