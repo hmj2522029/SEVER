@@ -67,6 +67,12 @@ public class Stage2Tutorial : Tutorial
         m_tutorialUI = GetComponent<TutorialUI>();
     }
 
+    private void Start()
+    {
+        //もうチュートリアルをやっていたら
+        if(GameManager.Instance.IsTutorialCompleted(TutorialType.Stage2)) m_arrow.enabled = false;    //矢印を非表示
+    }
+
     public override void Execute()
     {
         StartCoroutine(StartTutorial());

@@ -78722,7 +78722,7 @@ PrefabInstance:
     - target: {fileID: 1520265071341111778, guid: 3b986951f4dbbfc42af7ef3b2d0d65f0,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 27.890808
+      value: 28.58
       objectReference: {fileID: 0}
     - target: {fileID: 1520265071341111778, guid: 3b986951f4dbbfc42af7ef3b2d0d65f0,
         type: 3}
@@ -80332,7 +80332,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 50}
-  m_SizeDelta: {x: 500, y: 100}
+  m_SizeDelta: {x: 1000, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &507225666
 PrefabInstance:
